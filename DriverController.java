@@ -53,7 +53,7 @@ public class DriverController extends OpMode {
         robot = new MyRobot();
         robot.init(hardwareMap);
         telemetry.addData("Status", "Initialized");
-
+        robot.setFlowerUp();
     }
 
     /*
@@ -61,7 +61,7 @@ public class DriverController extends OpMode {
      */
     @Override
     public void init_loop() {
-        telemetry.addData("Version", "2");
+        telemetry.addData("Version", "3");
         if (gamepad1.xWasPressed()) {
             robot.setAlliance(Constants.kALLIANCE_BLUE);
         }
@@ -101,12 +101,17 @@ public class DriverController extends OpMode {
         if (gamepad1.right_bumper) {
             robot.cancelLaunch();
         }
-        
+        if (gamepad1.dpadUpWasPressed())
+        {
+            robot.setFlowerUp();
+        }
+        if (gamepad1.dpadDownWasPressed())
+        {
+            robot.setFlowerDown();
+        }
         robot.launch();
         robot.arcadeDrive(gamepad1.left_stick_y, gamepad1.right_stick_x);
         robot.intake(gamepad1.right_trigger - gamepad1.left_trigger); 
-        
-        
         
     }
 

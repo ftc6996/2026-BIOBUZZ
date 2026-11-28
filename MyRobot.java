@@ -64,7 +64,7 @@ public class MyRobot {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    
+    private Servo flower_servo=null;
     private Servo RGB_light = null;
     
     private IMU imu = null;
@@ -236,8 +236,8 @@ public class MyRobot {
          * variable before we write it to our motor and servos.
          */
         intake.setPower(intakePower);
-        leftIntakeServo.setPower(-intakePower);
-        rightIntakeServo.setPower(-intakePower);
+        //leftIntakeServo.setPower(-intakePower);
+        //rightIntakeServo.setPower(-intakePower);
     }
 
     public void resetMotorPosition()
@@ -426,6 +426,7 @@ public class MyRobot {
         initShooter();
         initLights();
         initAprilTag();
+        initFlower();
     }
     private void initIMU()
     {
@@ -469,19 +470,19 @@ public class MyRobot {
     private void initIntake()
     {
         intake = hardwareMap.get(DcMotor.class, "intake");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "intake1");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "intake2");
+       // leftIntakeServo = hardwareMap.get(CRServo.class, "intake1");
+       // rightIntakeServo = hardwareMap.get(CRServo.class, "intake2");
 
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
          */
-        rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        //rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         intake.setZeroPowerBehavior(BRAKE);
 
-        leftIntakeServo.setPower(0);
-        rightIntakeServo.setPower(0);
+       // leftIntakeServo.setPower(0);
+       // rightIntakeServo.setPower(0);
 
     }
     
@@ -577,5 +578,17 @@ public class MyRobot {
             }
         }   // end for() loop
         return found;
+    }
+    private void initFlower()
+    {
+        flower_servo = hardwareMap.get(Servo.class, "flower_servo");
+    }
+    public void setFlowerUp()
+    {
+        flower_servo.setPosition(Constants.FLOWER_UP_POS);
+    }
+    public void setFlowerDown()
+    {
+        flower_servo.setPosition(Constants.FLOWER_DOWN_POS);
     }
 }
