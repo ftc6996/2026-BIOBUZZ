@@ -177,7 +177,12 @@ public class MyRobot {
         }
         return state;
     }
-    
+
+    public void startLaunchForce()
+    {
+            launchState = STATE_START;
+            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+    }    
     public void startLaunch()
     {
         if (launchState == STATE_WAITING)

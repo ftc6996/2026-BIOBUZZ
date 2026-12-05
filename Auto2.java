@@ -104,7 +104,7 @@ public class Auto2 extends OpMode {
      */
     @Override
     public void start() {
-        timer.startTime();
+        timer.reset();
         current_state = STATE_WAITING;
         robot.resetYaw();
         robot.resetMotorPosition();
@@ -115,6 +115,7 @@ public class Auto2 extends OpMode {
      */
     @Override
     public void loop() {
+        telemetry.addData("Seconds:", timer.seconds());
         telemetry.addData("Current State:", current_state);
         telemetry.addData("Launch State:", robot.getLaunchStateName());
         telemetry.addData("Motors Target", "left (%d), right (%d)", 
