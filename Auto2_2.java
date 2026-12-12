@@ -74,7 +74,13 @@ public class Auto2_2 extends OpMode {
     private final int STATE_ROTATE_2 = 5;
     private final int STATE_DRIVE_FORWARD_3 = 6;
     private final int STATE_DRIVE_BACKWARD = 7;
+    private final int STATE_ROTATE_3 = 8;
+    private final int STATE_SHOOTING_2 = 9;
+    private final int STATE_ROTATE_4 = 10;
+    private final int STATE_DRIVE_FORWARD_4 = 11;
     private final int STATE_DONE = 99;
+    private final int STATE_RESET_MOTORS = 999;
+    //private final int STATE_RESET_MOTORS_2 = 1000;
     private int current_state = STATE_WAITING;
     private boolean isStateInitialized = false;
     ElapsedTime timer = new ElapsedTime();
@@ -170,6 +176,7 @@ public class Auto2_2 extends OpMode {
                     // Target a 90-degree turn relative to current orientation
                     robot.setupTurnTargets(90);
                     isStateInitialized = true;
+                    robot.setFlowerDown();
                 }
 
                 // Execute rotation, check heading error tolerance
@@ -191,7 +198,7 @@ public class Auto2_2 extends OpMode {
             case STATE_ROTATE_2: {
                  if (!isStateInitialized) {
                     // Target a 90-degree turn relative to current orientation
-                    robot.setupTurnTargets(90);
+                    robot.setupTurnTargets(-90);
                     isStateInitialized = true;
                 }
 
@@ -200,7 +207,6 @@ public class Auto2_2 extends OpMode {
                     robot.stopMotors();
                     current_state = STATE_DRIVE_FORWARD_3;
                     isStateInitialized = false;
-                    robot.setFlowerDown();
                     //robot.runUsingEncoders();
                     robot.resetMotorPosition();
                 }
@@ -208,9 +214,78 @@ public class Auto2_2 extends OpMode {
             }
             case STATE_DRIVE_FORWARD_3: {
                 if (robot.drive(0.5, -289, DistanceUnit.MM, 2)) {
-                    current_state = STATE_DONE;
+                    current_state = STATE_RESET_MOTORS;
                 }
                 robot.intake(1);
+                break;
+            }
+            case STATE_RESET_MOTORS: {
+                robot.resetMotorPosition();
+                current_state = STATE_DRIVE_BACKWARD;
+                break;
+            }
+            case STATE_DRIVE_BACKWARD: {
+                if (robot.drive(0.5, 119, DistanceUnit.MM, 2)) {
+                    current_state = STATE_ROTATE_3;
+                }
+                break;
+            }
+            case STATE_ROTATE_3: {
+                if (!isStateInitialized) {
+                    // Target a 15-degree turn relative to current orientation
+                    robot.setupTurnTargets(15);
+                    isStateInitialized = true;
+                }
+
+                // Execute rotation, check heading error tolerance
+                if (robot.hasReachedTargetAngle()) {
+                    robot.stopMotors();
+                    current_state = STATE_SHOOTING_2;
+                    isStateInitialized = false;
+                    //robot.runUsingEncoders();
+                    robot.resetMotorPosition();
+                }
+                break;
+            }
+            case STATE_SHOOTING_2: {
+                if (!isStateInitialized) {
+                    robot.startLaunchForce();
+                    isStateInitialized = true;
+                    timer.reset();
+                }
+                if (timer.seconds() >= 1) {
+                    robot.launch();
+                    }
+                if (robot.getLaunchState() == 3) {
+                    current_state = STATE_ROTATE_4;
+                    isStateInitialized = false;
+                    robot.cancelLaunch();
+                    robot.stopMotors();
+                    timer.reset();
+                }
+                break;
+            }
+            case STATE_ROTATE_4: {
+                if (!isStateInitialized) {
+                    // Target a 75-degree turn relative to current orientation
+                    robot.setupTurnTargets(75);
+                    isStateInitialized = true;
+                }
+
+                // Execute rotation, check heading error tolerance
+                if (robot.hasReachedTargetAngle()) {
+                    robot.stopMotors();
+                    current_state = STATE_DRIVE_FORWARD_4;
+                    isStateInitialized = false;
+                    //robot.runUsingEncoders();
+                    robot.resetMotorPosition();
+                }
+                break;
+            }
+            case STATE_DRIVE_FORWARD_4: {
+                 if (robot.drive(0.5, -849, DistanceUnit.MM, 2)) {
+                    current_state = STATE_DONE;
+                }
                 break;
             }
             case STATE_DONE: {

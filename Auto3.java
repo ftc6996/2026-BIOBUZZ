@@ -54,13 +54,14 @@ public class Auto3 extends OpMode {
     private final int STATE_FLOWER = 444;
     private final int STATE_INTAKE = 4;
     private final int STATE_SHOOTING_2 = 5;
-    private final int STATE_DRIVE_FORWARD_2 = 6;
-    private final int STATE_ROTATE_2 = 7;
-    private final int STATE_DRIVE_FORWARD_3 = 8;
-    private final int STATE_DRIVE_BACKWARD = 9;
-    private final int STATE_ROTATE_3 = 10;
-    private final int STATE_ROTATE_4 = 11;
-    private final int STATE_DRIVE_FORWARD_4 = 12;
+    private final int STATE_DRIVE_BACKWARD_2 = 6;
+    private final int STATE_DRIVE_FORWARD_2 = 7;
+    private final int STATE_ROTATE_2 = 8;
+    private final int STATE_DRIVE_FORWARD_3 = 9;
+    private final int STATE_DRIVE_BACKWARD = 10;
+    private final int STATE_ROTATE_3 = 11;
+    private final int STATE_ROTATE_4 = 12;
+    private final int STATE_DRIVE_FORWARD_4 = 13;
     private final int STATE_DONE = 99;
     private int current_state = STATE_WAITING;
     private boolean isStateInitialized = false;
@@ -131,7 +132,7 @@ public class Auto3 extends OpMode {
                 }
                 robot.launch();
                 if (robot.getLaunchState() == 3) {
-                    current_state = STATE_DRIVE_FORWARD;
+                    current_state = STATE_DRIVE_FORWARD; // robot is actually facing the other way
                     isStateInitialized = false;
                     robot.stopMotors();
                 }
@@ -144,7 +145,6 @@ public class Auto3 extends OpMode {
                 break;
             }
             case STATE_ROTATE: {
-        
                 
                 if (!isStateInitialized) {
                     // Target a 90-degree turn relative to current orientation
@@ -165,13 +165,21 @@ public class Auto3 extends OpMode {
             } 
             case STATE_SHOOTING_2: {
                 if (!isStateInitialized) {
+                    robot.intake(1);
                     robot.startLaunchForce();
                     isStateInitialized = true;
                 }
                 robot.launch();
                 if (robot.getLaunchState() == 3) {
-                    current_state = STATE_DRIVE_BACKWARD;
+                    current_state = STATE_DRIVE_BACKWARD_2; //STATE_ROTATE_4
                     isStateInitialized = false;
+                    robot.resetMotorPosition();
+                }
+                break;
+            }
+            case STATE_DRIVE_BACKWARD_2: {
+                if (robot.drive(0.5, 49, DistanceUnit.MM, 2)) {
+                    current_state = STATE_ROTATE_4;
                 }
                 break;
             }
@@ -185,7 +193,7 @@ public class Auto3 extends OpMode {
             case STATE_ROTATE_2: {
                 if (!isStateInitialized) {
                     // Target a 90-degree turn relative to current orientation
-                    robot.setupTurnTargets(90);
+                    robot.setupTurnTargets(90); //facing flower
                     isStateInitialized = true;
                 }
 
@@ -200,25 +208,26 @@ public class Auto3 extends OpMode {
                 }
                 break;
             }
-            case STATE_DRIVE_FORWARD_3: {
+            case STATE_DRIVE_FORWARD_3: { //driving into the flower
                 if (robot.drive(0.25, -509, DistanceUnit.MM, 2)) { //-2000
                     robot.stopMotors();
-                    current_state = STATE_SHOOTING_2;
+                    current_state = STATE_DRIVE_BACKWARD; //STATE_SHOOTING_2;
+                    robot.resetMotorPosition();
                     isStateInitialized = false;
                 }
                 break;
             }
-            case STATE_DRIVE_BACKWARD: {
-                if (robot.drive(0.5, 30, DistanceUnit.MM, 1)) { //-2000
+            case STATE_DRIVE_BACKWARD: { //towards the hive
+                if (robot.drive(0.5, 79, DistanceUnit.MM, 1)) { //-2000
                     current_state = STATE_ROTATE_3;
                     isStateInitialized = false;
                 }
                 break;
             }
-            case STATE_ROTATE_3: {
+            case STATE_ROTATE_3: { // facing parking space
                 if (!isStateInitialized) {
                     // Target a 15-degree turn relative to current orientation
-                    robot.setupTurnTargets(90);
+                    robot.setupTurnTargets(15); //90;
                     isStateInitialized = true;
                 }
 
@@ -226,14 +235,14 @@ public class Auto3 extends OpMode {
                 if (robot.hasReachedTargetAngle()) {
                     robot.stopMotors();
                     robot.intake(1);
-                    current_state = STATE_DRIVE_FORWARD_4;
+                    current_state = STATE_SHOOTING_2; //STATE_DRIVE_FORWARD_4;
                     isStateInitialized = false;
                     //robot.runUsingEncoders();
                     robot.resetMotorPosition();
                 }
                 break;
             }
-            case STATE_ROTATE_4: {
+            case STATE_ROTATE_4: { //rotate after shooting to face park
                 if (!isStateInitialized) {
                     // Target a 75-degree turn relative to current orientation
                     robot.setupTurnTargets(75);
@@ -251,8 +260,8 @@ public class Auto3 extends OpMode {
                 }
                 break;
             }
-            case STATE_DRIVE_FORWARD_4: {
-                if (robot.drive(0.5, -889, DistanceUnit.MM, 2)) { 
+            case STATE_DRIVE_FORWARD_4: { // go to park
+                if (robot.drive(0.5, -689, DistanceUnit.MM, 2)) { 
                     current_state = STATE_DONE;
                     isStateInitialized = false;
                 }
