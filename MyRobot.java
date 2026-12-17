@@ -52,6 +52,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import java.util.List;
 import org.firstinspires.ftc.teamcode.Constants;
 
+
 public class MyRobot {
     
     // Declare OpMode members.
@@ -66,6 +67,8 @@ public class MyRobot {
     private CRServo rightIntakeServo = null;
     private Servo flower_servo=null;
     private Servo RGB_light = null;
+    private MyColorSensor lefteye = null;
+    private MyColorSensor righteye = null;
     
     private IMU imu = null;
     private YawPitchRollAngles robotOrientation;
@@ -512,6 +515,42 @@ public class MyRobot {
     private void initLights()
     {
         RGB_light = hardwareMap.get(Servo.class, "RGB_light");
+        lefteye = new MyColorSensor();
+        righteye = new MyColorSensor();
+        lefteye.init(hardwareMap, "leftRed", "leftGreen");
+        righteye.init(hardwareMap, "rightRed", "rightGreen");
+    }
+    public void makeEyesRed()
+    {
+        try
+        {
+            if(lefteye != null){
+                lefteye.setRedOn();
+            }
+            if(righteye != null){
+                righteye.setRedOn();
+            }
+        
+        }
+        catch(Exception e){
+            
+        }
+    }
+    public void makeEyesGreen()
+    {
+        try
+        {
+            if(lefteye != null){
+                lefteye.setGreenOn();
+            }
+            if(righteye != null){
+                righteye.setGreenOn();
+            }
+        
+        }
+        catch(Exception e){
+            
+        }
     }
     private void initAprilTag() {
 

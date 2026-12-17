@@ -73,6 +73,7 @@ public class Auto1 extends OpMode {
      */
     @Override
     public void init_loop() {
+        timer.reset();
         if (gamepad1.xWasPressed()) {
             robot.setAlliance(Constants.kALLIANCE_BLUE);
         }
@@ -87,6 +88,7 @@ public class Auto1 extends OpMode {
      */
     @Override
     public void start() {
+        timer.reset();
         timer.startTime();
         current_state = STATE_WAITING;
         robot.resetYaw();
@@ -108,7 +110,7 @@ public class Auto1 extends OpMode {
         robot.rightDrive.getCurrentPosition());       
         switch (current_state) {
             case STATE_WAITING: {
-                if (timer.seconds() > 5) {
+                if (timer.seconds() > 2) {
                     current_state = STATE_SHOOTING;
                     timer.reset();
                 }
@@ -178,7 +180,7 @@ public class Auto1 extends OpMode {
                 break;
             }
             case STATE_DRIVE_FORWARD_3: {
-                if (robot.drive(0.5, -2000, DistanceUnit.MM, 2)) {
+                if (robot.drive(0.5, -1725, DistanceUnit.MM, 2)) { //-2000
                     current_state = STATE_DONE;
                 }
                 break;

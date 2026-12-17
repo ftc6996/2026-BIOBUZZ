@@ -16,12 +16,10 @@ public interface Constants {
     static final double MIN_MOVE_SPEED = 0.2;
     static final double SPEED_INCREMENT = 0.1;
     static final double MIN_TURN_SPEED = 0.12;
-
     static final double kAUTO_TURN_SPEED = .6;
 
-	static final double FLOWER_UP_POS = 0;
-	static final double FLOWER_DOWN_POS = 0.54;
-	
+    static final double FLOWER_UP_POS =0;
+    static final double FLOWER_DOWN_POS =.54;
     /*
     1. Increase D_TURN_GAIN if it still overshoots: 
         If the robot still speeds past the mark, try raising it from 0.003 to 0.005. 

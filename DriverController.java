@@ -47,13 +47,13 @@ public class DriverController extends OpMode {
     MyRobot robot;
     int alliance = Constants.kNOT_SET;
 
-
     @Override
     public void init() {
         robot = new MyRobot();
         robot.init(hardwareMap);
         telemetry.addData("Status", "Initialized");
-        robot.setFlowerUp();
+        //robot.setFlowerUp();
+        robot.makeEyesRed();
     }
 
     /*
@@ -61,7 +61,7 @@ public class DriverController extends OpMode {
      */
     @Override
     public void init_loop() {
-        telemetry.addData("Version", "3");
+        telemetry.addData("Version", "2");
         if (gamepad1.xWasPressed()) {
             robot.setAlliance(Constants.kALLIANCE_BLUE);
         }
@@ -77,7 +77,7 @@ public class DriverController extends OpMode {
      */
     @Override
     public void start() {
-
+        robot.makeEyesGreen();
     }
 
     /*

@@ -52,7 +52,7 @@ import com.qualcomm.robotcore.util.Range;
  */
 
 @TeleOp(name="Flower Test", group="Iterative OpMode")
-//@Disabled
+@Disabled
 public class FlowerBarTest extends OpMode
 {
     // Declare OpMode members.

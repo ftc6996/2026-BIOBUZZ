@@ -261,7 +261,7 @@ public class Auto3 extends OpMode {
                 break;
             }
             case STATE_DRIVE_FORWARD_4: { // go to park
-                if (robot.drive(0.5, -689, DistanceUnit.MM, 2)) { 
+                if (robot.drive(0.5, -789, DistanceUnit.MM, 2)) { 
                     current_state = STATE_DONE;
                     isStateInitialized = false;
                 }
